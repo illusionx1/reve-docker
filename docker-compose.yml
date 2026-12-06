@@ -1,0 +1,18 @@
+services:
+  game:
+    build: .
+    image: reves-puzzle:latest
+    container_name: reves-puzzle
+    init: true
+    ports:
+      - "127.0.0.1:6080:6080"     # only reachable from this PC
+    environment:
+      DISKS: "4"                  # starting number of disks (3 to 8)
+
+  tests:
+    build: .
+    image: reves-puzzle:latest
+    profiles: ["tests"]
+    entrypoint: ["/app/docker/run_tests.sh"]
+    volumes:
+      - ./screenshots:/app/screenshots

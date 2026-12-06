@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+screenshots
+venv
+*.zip
+TEST_RESULTS.txt
+README*.md
+run.*
+stop.*
+run-tests.*
